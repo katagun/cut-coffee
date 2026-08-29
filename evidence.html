@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Explorer — Cut Coffee</title>
+<meta name="description" content="Every finding cited on this site, tagged by evidence tier and direction. Filter by what you trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">Cut<span>·</span>Coffee</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="index.html">The Argument</a>
+      <a href="evidence.html" aria-current="page">Evidence</a>
+      <a href="steelman.html">The Case For</a>
+      <a href="quit.html">How To Cut</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:1.5rem">
+  <div class="shell">
+    <div class="hero__rules rise d1">
+      <span class="kicker">Every finding cited on this site</span>
+      <span class="kicker">Filter by the evidence you're prepared to trust</span>
+    </div>
+    <h1 class="display rise d2" style="font-size:clamp(2.6rem,8.5vw,7rem)">Evidence<br>explorer</h1>
+    <div class="prose--wide rise d3" style="margin-top:1.75rem">
+      <p class="lede">Sort the whole literature by how it was actually produced. Filter to <strong>randomised trials only</strong> and watch which column empties out.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="hr-thick">
+
+<section class="band">
+  <div class="shell">
+    <div class="filters reveal" role="group" aria-label="Filter findings">
+      <span class="kicker" style="margin-right:.4rem">Tier</span>
+      <button class="chip" data-filter="all" aria-pressed="true" type="button">All</button>
+      <button class="chip" data-filter="rct" aria-pressed="false" type="button">Randomised trials</button>
+      <button class="chip" data-filter="mr" aria-pressed="false" type="button">Genetic (MR)</button>
+      <button class="chip" data-filter="cohort" aria-pressed="false" type="button">Cohort / observational</button>
+      <button class="chip" data-filter="mech" aria-pressed="false" type="button">Mechanistic</button>
+      <span class="kicker" style="margin:0 .4rem 0 1rem">Direction</span>
+      <button class="chip" data-filter="harm" aria-pressed="false" type="button">Against coffee</button>
+      <button class="chip" data-filter="benefit" aria-pressed="false" type="button">For coffee</button>
+      <button class="chip" data-filter="null" aria-pressed="false" type="button">No effect</button>
+    </div>
+    <p class="kicker" style="margin-bottom:1rem">Showing <span id="evcount" class="num">0</span> findings</p>
+
+    <div class="tablewrap reveal">
+      <table class="data">
+        <thead>
+          <tr><th>Finding</th><th>Effect</th><th>Evidence</th><th>Direction</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>400 mg six hours before bed cuts total sleep time</strong><br><span class="kicker">Objective in-home monitoring validated against polysomnography; participants under-reported the loss</span></td>
+            <td class="n">&gt;1 hour lost</td>
+            <td><span class="tier tier--rct">RCT · double-blind</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Drake 2013</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>Caffeine raises anxiety in healthy adults</strong><br><span class="kicker">8 studies, 546 participants; steep gradient above 400 mg (SMD 2.86); high heterogeneity</span></td>
+            <td class="n">SMD 0.94 (0.28–1.60)</td>
+            <td><span class="tier tier--rct">RCT meta-analysis</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">2024 meta</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>400–750 mg induces panic attacks in panic disorder</strong><br><span class="kicker">Versus 0% on placebo. But a 2025 crossover RCT at 150 mg found no significant effect — strongly dose-dependent</span></td>
+            <td class="n">51% vs 0%</td>
+            <td><span class="tier tier--rct">RCT · placebo-controlled</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Systematic review 2021</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>Habitual drinkers gain no net mental alertness</strong><br><span class="kicker">Caffeinated regular users do not exceed placebo-treated never-users or ex-users. Contested; motor and athletic effects do survive</span></td>
+            <td class="n">No net benefit</td>
+            <td><span class="tier tier--rct">RCT · withdrawal-reversal</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Rogers 2013/2014</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>Caffeine withdrawal syndrome</strong><br><span class="kicker">Formal DSM-5 diagnosis. Onset 12–24 h, peak 20–51 h, duration 2–9 days</span></td>
+            <td class="n">~70% affected</td>
+            <td><span class="tier tier--rct">RCT · DSM-5</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Griffiths et al.</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>Unfiltered coffee raises LDL cholesterol</strong><br><span class="kicker">Swapping 3 daily machine coffees for paper-filtered, 5 days/week. Paper filters remove the diterpenes entirely</span></td>
+            <td class="n">−0.58 mmol/L</td>
+            <td><span class="tier tier--rct">Human + mechanistic</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Uppsala 2025</td>
+          </tr>
+
+          <tr data-tier="mech" data-dir="harm">
+            <td><strong>Cafestol suppresses hepatic LDL receptor activity</strong><br><span class="kicker">HepG2 cells: LDL uptake down 15–20%, degradation down 20–30%. 10 mg/day for 4 weeks raised serum cholesterol 0.13 mmol/L in humans</span></td>
+            <td class="n">−15–20% uptake</td>
+            <td><span class="tier tier--mech">In vitro + human</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">ATVB 1997</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>Acute blood pressure rise after 200–300 mg</strong><br><span class="kicker">Persists up to ~3 hours. Matters for uncontrolled hypertension and for accurate clinical BP measurement — not as a general population risk</span></td>
+            <td class="n">+8.1 / +5.7 mmHg</td>
+            <td><span class="tier tier--rct">RCT meta-analysis</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">2021 meta</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="harm">
+            <td><strong>Polyphenol beverages block non-heme iron absorption</strong><br><span class="kicker">Heme iron from meat is largely unaffected. Relevant to vegetarians, menstruating women, blood donors, anyone supplementing</span></td>
+            <td class="n">−50 to −90%</td>
+            <td><span class="tier tier--rct">Controlled feeding</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Hurrell 1999</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="null">
+            <td><strong>No chronic blood pressure effect</strong><br><span class="kicker">Tolerance to the pressor effect is real. The folk belief that coffee causes lasting hypertension is not supported</span></td>
+            <td class="n">−0.55 mmHg (−2.46 to 1.36)</td>
+            <td><span class="tier tier--rct">Pooled RCTs</span></td>
+            <td class="n">Neutral</td>
+            <td class="n">Steffen 2012</td>
+          </tr>
+
+          <tr data-tier="rct" data-dir="benefit">
+            <td><strong>Ergogenic effect on athletic performance</strong><br><span class="kicker">Among the best-replicated findings in sports science; not explained by withdrawal reversal; present in caffeine-naïve participants</span></td>
+            <td class="n">Consistent benefit</td>
+            <td><span class="tier tier--rct">RCT · replicated</span></td>
+            <td class="n dir-down">For</td>
+            <td class="n">Sports science lit.</td>
+          </tr>
+
+          <tr data-tier="mr" data-dir="harm">
+            <td><strong>MR finds no support for broad coffee benefits</strong><br><span class="kicker">"MR studies did not support observational evidence for broad benefits of coffee intake." The central finding of this site</span></td>
+            <td class="n">59 studies · 160 assoc.</td>
+            <td><span class="tier tier--mr">MR systematic review</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Pham 2025</td>
+          </tr>
+
+          <tr data-tier="mr" data-dir="harm">
+            <td><strong>Probable causal harms found by MR</strong><br><span class="kicker">Oesophageal and digestive cancers, type 2 diabetes, osteoarthritis, rheumatoid arthritis, glaucoma, menopausal disorders, raised LDL, smaller grey matter volume</span></td>
+            <td class="n">8 outcomes</td>
+            <td><span class="tier tier--mr">MR systematic review</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Pham 2025</td>
+          </tr>
+
+          <tr data-tier="mr" data-dir="benefit">
+            <td><strong>Probable causal benefits found by MR</strong><br><span class="kicker">Migraine, kidney disease, gallstone disease, ovarian cancer, hepatocellular carcinoma in Europeans. Coffee's strongest evidence</span></td>
+            <td class="n">5 outcomes</td>
+            <td><span class="tier tier--mr">MR systematic review</span></td>
+            <td class="n dir-down">For</td>
+            <td class="n">Pham 2025</td>
+          </tr>
+
+          <tr data-tier="mr" data-dir="null">
+            <td><strong>No causal effect of coffee in pregnancy on miscarriage or stillbirth</strong><br><span class="kicker">Contradicts the observational signal. Cited here because it cuts against this site's position</span></td>
+            <td class="n">Null</td>
+            <td><span class="tier tier--mr">Two-sample MR</span></td>
+            <td class="n">Neutral</td>
+            <td class="n">Borges 2023</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="benefit">
+            <td><strong>Lower all-cause mortality at 3 cups/day</strong><br><span class="kicker">The headline finding. GRADE very low. Not reproduced by MR</span></td>
+            <td class="n dir-down">RR 0.83 (0.79–0.88)</td>
+            <td><span class="tier tier--coh">Cohort · GRADE very low</span></td>
+            <td class="n dir-down">For</td>
+            <td class="n">Poole 2017</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="benefit">
+            <td><strong>Lower type 2 diabetes risk</strong><br><span class="kicker">High vs low intake. Note: MR places type 2 diabetes in the harm column — the two literatures disagree in sign</span></td>
+            <td class="n dir-down">RR 0.70 (0.65–0.75)</td>
+            <td><span class="tier tier--coh">Cohort · GRADE very low</span></td>
+            <td class="n dir-down">For</td>
+            <td class="n">Poole 2017</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="benefit">
+            <td><strong>Lower chronic liver disease risk</strong><br><span class="kicker">Largest effect size in the whole literature. Partly supported by MR for liver cancer</span></td>
+            <td class="n dir-down">RR 0.35 (0.22–0.56)</td>
+            <td><span class="tier tier--coh">Cohort · GRADE very low</span></td>
+            <td class="n dir-down">For</td>
+            <td class="n">Poole 2017</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="benefit">
+            <td><strong>Decaf retains much of the mortality signal</strong><br><span class="kicker">And type 2 diabetes: 0.94 per cup/day decaf vs 0.91 caffeinated. The basis for this site's actual recommendation</span></td>
+            <td class="n dir-down">RR 0.89 (0.85–0.93)</td>
+            <td><span class="tier tier--coh">Cohort</span></td>
+            <td class="n dir-down">For</td>
+            <td class="n">Poole 2017 · Ding 2014</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Morning-only drinkers benefit; all-day drinkers don't</strong><br><span class="kicker">NHANES, 40,725 adults, median 9.8 y follow-up. Adjusted for total caffeinated and decaf intake and sleep hours</span></td>
+            <td class="n">HR 0.84 vs no benefit</td>
+            <td><span class="tier tier--coh">Prospective cohort</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Eur Heart J 2025</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Adverse pregnancy associations</strong><br><span class="kicker">Low birth weight OR 1.31; preterm birth 1.12–1.22; pregnancy loss 1.46; childhood acute leukaemia 1.57. Not reproduced by MR</span></td>
+            <td class="n">OR 1.31 – 1.57</td>
+            <td><span class="tier tier--coh">Cohort · GRADE very low</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Poole 2017</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Increased fracture risk in women</strong><br><span class="kicker">~1.05 per additional cup/day. Opposite direction in men, which is unexplained and slightly suspicious</span></td>
+            <td class="n">RR 1.14 (1.05–1.24)</td>
+            <td><span class="tier tier--coh">Cohort · GRADE very low</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Poole 2017</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Slow CYP1A2 metabolisers: higher MI odds at 4+ cups</strong><br><span class="kicker">Fast metabolisers: OR 0.99 at the same intake. About half of people carry the slow variant. One case-control study; gene–diet interactions replicate poorly</span></td>
+            <td class="n">OR 1.64</td>
+            <td><span class="tier tier--coh">Case-control</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Cornelis 2006</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Glaucoma risk in those with high genetic IOP risk</strong><br><span class="kicker">&gt;321 mg/day, highest polygenic risk group, vs low risk + low intake. No overall effect in the general population</span></td>
+            <td class="n">3.9× higher rate</td>
+            <td><span class="tier tier--coh">Gene–diet · UK Biobank</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Kim 2021</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Caffeine raises clozapine levels</strong><br><span class="kicker">From two to three cups of coffee. A published case report describes caffeine–clozapine toxicity with multiorgan failure. Clinically serious</span></td>
+            <td class="n">up to +97%</td>
+            <td><span class="tier tier--coh">Pharmacokinetic · case report</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">2021 case report</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Six-fold variation in espresso caffeine between shops</strong><br><span class="kicker">51 mg to 322 mg for the same nominal drink, measured across 20 coffee shops. Makes any personal dose limit close to unenforceable</span></td>
+            <td class="n">51–322 mg</td>
+            <td><span class="tier tier--coh">Analytical survey</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Crozier 2012</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Short sleep and health outcomes</strong><br><span class="kicker">153 studies, 5,172,710 participants. The reason the sleep finding is the load-bearing harm on this site</span></td>
+            <td class="n">+12% mortality · +37% diabetes</td>
+            <td><span class="tier tier--coh">Cohort meta-analysis</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Itani 2017</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="null">
+            <td><strong>Null-to-protective for CHD, heart failure, stroke, arrhythmia</strong><br><span class="kicker">2026 update. A positive association with myocardial infarction was found; the rest were null or inverse</span></td>
+            <td class="n">Mixed / mostly null</td>
+            <td><span class="tier tier--coh">Systematic review 2026</span></td>
+            <td class="n">Neutral</td>
+            <td class="n">Shaban 2026</td>
+          </tr>
+
+          <tr data-tier="cohort" data-dir="harm">
+            <td><strong>Industry-funded nutrition papers favour their sponsor</strong><br><span class="kicker">Interventional studies: 0% of all-industry-funded reached unfavourable conclusions vs 37% of independently funded</span></td>
+            <td class="n">4–8× more likely</td>
+            <td><span class="tier tier--coh">Meta-research</span></td>
+            <td class="n dir-up">Against</td>
+            <td class="n">Lesser 2007</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:2rem;max-width:46rem">
+      <span class="kicker">How to read this table</span>
+      <p>"Against" and "For" describe which way a finding cuts, not how much weight it deserves. A cohort study marked "For" with a huge effect size is <em>weaker</em> evidence than a small randomised trial marked "Against." That inversion — big impressive numbers on weak evidence, modest numbers on strong evidence — is the entire subject of this site.</p>
+      <p style="margin-top:.7rem">Try the <strong>Randomised trials</strong> filter, then look at the Direction column.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot__grid">
+      <div><h4>The site</h4><ul>
+        <li><a href="index.html">The argument</a></li>
+        <li><a href="evidence.html">Evidence explorer</a></li>
+        <li><a href="steelman.html">The case for coffee</a></li>
+        <li><a href="quit.html">How to cut</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul></div>
+      <div class="foot__colophon" style="grid-column:span 2">
+        <h4>Colophon</h4>
+        <p>Findings that contradict this site's thesis are included and tagged as such — see the Borges 2023 pregnancy row, the null blood-pressure row, and the entire "For" filter.</p>
+        <p style="opacity:.75">Nothing here is medical advice.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
